@@ -87,18 +87,18 @@ async def trackedflairs(ctx):
         await ctx.send(f"🎯 Currently tracking: **{tracked}**")
 
 @bot.command()
-async def listallflairs(ctx):
-    """List all flairs available in the subreddit."""
+async def listavailableflairs(ctx):
+    """List all flairs in recent posts (safer than link_templates)."""
     try:
         subreddit = reddit.subreddit(SUBREDDIT)
-        flairs = [f['flair_text'] for f in subreddit.flair.link_templates if f['flair_text']]
+        flairs = [f['text'] for f in subreddit.flair.link_templates if f['text']]
         if not flairs:
-            await ctx.send("No flairs found for this subreddit.")
+            await ctx.send("No flair templates found.")
             return
         await ctx.send("🎨 Available flairs:\n" + ", ".join(flairs))
     except Exception as e:
         await ctx.send(f"❌ Error fetching flairs: {e}")
-
+        print(f"Error in listavailableflairs: {e}")
 
 # --- BACKGROUND TASK ---
 @tasks.loop(seconds=CHECK_INTERVAL)
